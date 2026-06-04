@@ -1,0 +1,764 @@
+//比较两纯数字字符串对应数字大小
+int compare(char a[],char b[]){
+   int p=strlen(a);
+int q=strlen(b);
+if(p>q) return 1;  //a大
+else if(p<q) return -1; //b大
+else{
+    for(int i=0;i<p;i++){
+        if(a[i]>b[i])return 1; //a大
+        else if(a[i]<b[i]) return-1; //b大
+    }
+    return 0; //相等
+}
+}
+//打开关闭文件
+FILE *fin,*fout;
+int main() {
+fin=fopen("filein.txt","r");
+fout=fopen("fileout.txt","w");
+   if (fin == NULL || fout == NULL) {
+        if (fin) fclose(fin);
+        if (fout) fclose(fout);  return 0;}
+         fclose(fin);
+        fclose(fout);
+        return 0;
+    }
+//判断一个整数是否是质数
+int isp(int n){
+  if(n=<1)return 0;
+  for(int i=2;i<=n/i;i++){
+    if(n%i==0)return 0;
+  }
+  return 1;
+}
+//颠倒一个整数
+int reversenum(int n){
+  int temp=0;
+  while(n>0){
+    temp=temp*10+n%10;
+    n/=10;
+  }
+  return temp;
+}
+//删除字符并打印
+void deletech(char letter){
+  char ch;
+  while((ch=getchar())!=EOF){
+    if(ch!=letter)printf("%c",ch);
+  }
+  return;
+}
+ 
+//删除字符串子串
+#define MAX_LEN 1000  // 定义足够大的缓冲区存储字符串
+
+int main() {
+    char str[MAX_LEN] = {0};   // 存储原字符串
+    char sub[MAX_LEN] = {0};   // 存储要删除的子串
+
+    // 1. 读取原字符串（含空格），并去除换行符
+    fgets(str, MAX_LEN, stdin);
+
+    str[strcspn(str, "\n")] = '\0';  // 去掉fgets读入的换行符
+
+    // 2. 读取子串，并去除换行符
+    fgets(sub, MAX_LEN, stdin);
+    sub[strcspn(sub, "\n")] = '\0';  // 去掉换行符
+
+    // 3. 处理特殊情况：子串为空，直接输出原字符串
+    int sub_len = strlen(sub);
+    if (sub_len == 0) {
+        printf("%s\n", str);
+        return 0;
+    }
+
+    // 4. 循环查找并删除所有子串
+    char *pos;  // 存储子串首次出现的位置
+    while ((pos = strstr(str, sub)) != NULL) {  // 找到子串则进入循环
+        // 用memmove覆盖子串（安全处理内存重叠）
+        // pos + sub_len：子串后第一个字符的位置；strlen(pos + sub_len) + 1：覆盖长度（含终止符）
+        memmove(pos, pos + sub_len, strlen(pos + sub_len) + 1);
+    }
+
+    // 5. 输出最终结果
+    printf("%s\n", str);
+
+    return 0;
+}
+
+
+//矩阵加减
+void matrixop1(int x,int y,int res[][M],int a[][M],int b[][M],char op){
+switch (op){
+case '+':
+  break;
+case'-':
+for(int i=0;i<x;i++){
+  for(int j=0;j<y;j++){
+    b[i][j]=-b[i][j];
+  }
+}
+break;
+default:
+return;
+}
+for(int i=0;i<x;i++){
+  for(int j=0;j<y;j++){
+    res[i][j]=a[i][j]+b[i][j];
+  }
+}
+return;
+}
+//多个矩阵加减的主函数
+int main() {
+    int N;
+    scanf("%d",&N);
+    char ch;
+    int temp[N][M],res[N][M];
+    for(int i=0;i<N;i++){
+    for(int j=0;j<N;j++){
+    scanf("%d",&res[i][j]);
+  }
+}
+    while (1){
+        scanf(" %c",&ch);
+    if(ch=='+'||ch=='-'){
+     for(int i=0;i<N;i++){
+  for(int j=0;j<N;j++){
+    scanf("%d",&temp[i][j]);
+  }
+}
+
+matrixop1(N,N,res,res,temp,ch);
+    }
+    else break;
+  }
+   for(int i=0;i<N;i++){
+    for(int j=0;j<N;j++){
+    printf("%5d",res[i][j]);
+  }
+  printf("\n");
+}
+    return 0;
+}
+
+//比大小
+int max(int a,int b){
+  if(a>b)return a;
+  else return b;
+ }
+
+
+int intersection(int a1,int a2,int b1,int b2){
+  int maxa=max(a1,a2);
+   int mina=min(a1,a2);
+    int maxb=max(b1,b2);
+     int minb=min(b1,b2);
+  int res=min(maxa,maxb)-max(mina,minb);
+if(res>=0)return res;
+return -1;
+}
+}
+int min(int a,int b){
+  if(a>b)return b;
+  else return a;
+}
+//两闭区间的交集长度
+
+小寄巧：没有数组长度n
+int main() {
+    int arr[1000];  // 先开个足够大的数组，足够日常用
+    int i = 0, j;
+
+
+    while (1) {
+        // 先读一个数
+        scanf("%d", &arr[i]);
+        i++;
+
+        // 偷看后面是不是换行，是就退出循环
+        if (getchar() == '\n') {
+            break;
+        }
+    }
+
+    // 输出看看
+    printf("你输入的数组是：");
+    for (j = 0; j < i; j++) {
+        printf("%d ", arr[j]);
+    }
+
+    return 0;
+}
+
+冒泡排序
+void bubbleSortAsc(int a[], int n) {//从小到大
+    int i, j, temp;
+    for(i=0;i<n-1;i++){
+        for(j=0;j<n-1-i;j++){
+            if(a[j]>a[j+1]){
+                temp=a[j];
+                a[j]=a[j+1];
+                a[j+1]=temp;
+            }
+        }
+    }
+}
+
+void bubbleSortDesc(int a[], int n) {//从大到小
+    int i, j, temp;
+    for(i=0;i<n-1;i++){
+        for(j=0;j<n-1-i;j++){
+            if(a[j]<a[j+1]){
+                temp=a[j];
+                a[j]=a[j+1];
+                a[j+1]=temp;
+            }
+        }
+    }
+}
+ fgets(string, M, stdin);
+    // 去掉fgets读取的换行符（避免干扰）
+    string[strcspn(string, "\n")] = '\0';
+
+// 反转输入字符串，动态分配内存存放反转结果并返回
+char* str_reverse(const char *str) {
+    int len = strlen(str);
+    char *new_str = (char*)malloc(len + 1);
+    int i, j;
+    for (i = 0, j = len - 1; i < len; ++i, --j) {
+        new_str[i] = str[j];
+    }
+    new_str[len] = '\0';
+    return new_str;
+}
+
+//需要：#include <ctype.h>
+// 模拟Python str.count()，非重叠匹配
+int my_count(const char *s, const char *sub) {
+    int len_sub = my_strlen(sub);
+    if (len_sub == 0) return 0;
+    int count = 0;
+    const char *p = s;
+    while ((p = strstr(p, sub)) != NULL) {
+        count++;
+        p += len_sub;
+    }
+    return count;
+}
+// 模拟Python str.casefold() 转小写
+char* my_casefold(const char *str) {
+    int len = strlen(str);     //记得释放
+    char *res = malloc(len + 1);
+    for (int i = 0; i < len; i++) {
+        res[i] = tolower(str[i]);
+    }
+    res[len] = '\0';
+    return res;
+}
+
+// 模拟Python str.title() 单词首字母大写，其余小写
+char* my_title(const char *str) {
+    int len = my_strlen(str);
+    char *res = malloc(len + 1); //记得释放
+    int new_word = 1;
+    for (int i = 0; i < len; i++) {
+        if (isspace(str[i])) {
+            res[i] = str[i];
+            new_word = 1;
+        } else {
+            if (new_word) {
+                res[i] = toupper(str[i]);
+                new_word = 0;
+            } else {
+                res[i] = tolower(str[i]);
+            }
+        }
+    }
+    res[len] = '\0';
+    return res;
+}
+// 模拟Python str.center()，支持指定填充字符
+char* my_center(const char str[], int width, char fill) {
+    int len = my_strlen(str);
+    if (len >= width) {
+        char *res = malloc(len + 1);//记得释放
+        strcpy(res, str);
+        return res;
+    }
+    int pad = width - len;
+    int left = pad / 2;
+    int right = pad - left;
+    char *res = malloc(width + 1);
+    int i = 0;
+    while (left--) res[i++] = fill;
+    while (*str) res[i++] = *str++;
+    while (right--) res[i++] = fill;
+    res[i] = '\0';
+    return res;
+}
+// 字符串全局替换函数：将str中所有old_sub替换为new_sub，返回新分配字符串，使用完毕必须free释放
+char *replace_substring(const char *str, const char *old_sub, const char *new_sub) {
+if (str == NULL || old_sub == NULL || new_sub == NULL) return NULL;
+int old_len = strlen(old_sub);
+int new_len = strlen(new_sub);
+int str_len = strlen(str);
+if (old_len == 0) {
+char *result = (char *)malloc(str_len + 1); // 此处分配内存，需外部free
+if (!result) return NULL;
+strcpy(result, str);
+return result;
+}
+int count = 0;
+const char *tmp = str;
+while ((tmp = strstr(tmp, old_sub)) != NULL) {
+count++;
+tmp += old_len;
+}
+if (count == 0) {
+char *result = (char *)malloc(str_len + 1); // 此处分配内存，需外部free
+if (!result) return NULL;
+strcpy(result, str);
+return result;
+}
+int new_str_len = str_len + count * (new_len - old_len);
+char *result = (char *)malloc(new_str_len + 1); // 主分配内存，需外部free
+if (!result) return NULL;
+char *ptr = result;
+const char *current = str;
+while (count--) {
+const char *match = strstr(current, old_sub);
+int copy_len = match - current;
+strncpy(ptr, current, copy_len);
+ptr += copy_len;
+strcpy(ptr, new_sub);
+ptr += new_len;
+current = match + old_len;
+}
+strcpy(ptr, current);
+return result; // 返回的内存，调用方必须用free()释放
+}
+
+
+
+// 比较两个字符串形式的大数 a 和 b
+// 返回 1：a > b ；返回 -1：a < b ；返回 0：相等
+int compare(char a[], char b[]) {
+    int p = strlen(a);
+    int q = strlen(b);
+
+    // 先比长度：长度长的数字更大
+    if (p > q) return 1;
+    else if (p < q) return -1;
+
+    // 长度相等，逐位比较
+    else {
+        for (int i = 0; i < p; i++) {
+            if (a[i] > b[i]) return 1;
+            else if (a[i] < b[i]) return -1;
+        }
+        return 0; // 完全相等
+    }
+}
+
+int main() {
+    char a[M], b[M];   // 原始输入字符串
+    char c[M], d[M];   // 去掉前导零后的干净字符串
+    int k = 0;         // 用于构建新字符串的下标
+    int temp = 0;      // 标记：是否已经遇到第一个非0数字
+
+    // 1. 输入两个大数字符串
+    scanf("%s", a);
+    scanf("%s", b);
+
+    int p = strlen(a);
+    int q = strlen(b);
+
+    // ======================
+    // 2. 去掉 a 的前导零，存入 c
+    // ======================
+    temp = 0;
+    k = 0;
+    for (int i = 0; i < p; i++) {
+        if (a[i] != '0') temp = 1;        // 遇到非0，标记开启
+        if (a[i] == '0' && temp == 0) continue; // 前导零跳过
+        c[k++] = a[i];
+    }
+    c[k] = '\0';
+    p = k;  // 更新 c 的有效长度
+
+    // ======================
+    // 3. 去掉 b 的前导零，存入 d
+    // ======================
+    temp = 0;
+    k = 0;
+    for (int i = 0; i < q; i++) {
+        if (b[i] != '0') temp = 1;
+        if (b[i] == '0' && temp == 0) continue;
+        d[k++] = b[i];
+    }
+    d[k] = '\0';
+    q = k;  // 更新 d 的有效长度
+
+    // ======================
+    // 4. 比较大小，决定输出格式
+    // ======================
+    int m = compare(c, d);
+    switch (m) {
+        case 1: break;        // c 大，输出正数
+        case -1: printf("-"); // d 大，输出负号
+        default: printf("0"); return 0; // 相等直接输出0
+    }
+
+    // ======================
+    // 5. 大数减法核心（c - d）
+    // ======================
+    if (m == 1) {
+        int borrow = 0;       // 借位标记
+        int resnum = 0;       // 结果数组下标
+        char res[M] = {0};    // 存储结果（逆序）
+
+        // 从低位往高位减
+        for (int i = p - 1, j = q - 1; i >= 0; i--, j--) {
+            // 当前位 = 被减数 - 借位
+            int big_num = (c[i] - '0') - borrow;
+            // 减数（j<0时补0）
+            int small_num = (j >= 0) ? (d[j] - '0') : 0;
+
+            borrow = 0;
+
+            // 不够减，借位
+            if (big_num < small_num) {
+                big_num += 10;
+                borrow = 1;
+            }
+
+            // 结果要 +'0' 存成字符！！
+            res[resnum++] = (big_num - small_num) + '0';
+        }
+
+        // 输出：去掉前导零，逆序输出
+        int start = resnum - 1;
+        while (start >= 0 && res[start] == '0') start--;
+        if (start < 0) printf("0");
+        else for (int i = start; i >= 0; i--) printf("%c", res[i]);
+    }
+
+    // ======================
+    // 6. 大数减法核心（d - c）
+    // ======================
+    if (m == -1) {
+        int borrow = 0;
+        int resnum = 0;
+        char res[M] = {0};
+
+        for (int i = q - 1, j = p - 1; i >= 0; i--, j--) {
+            int big_num = (d[i] - '0') - borrow;
+            int small_num = (j >= 0) ? (c[j] - '0') : 0;
+
+            borrow = 0;
+            if (big_num < small_num) {
+                big_num += 10;
+                borrow = 1;
+            }
+
+            // ✅ 修复：+ '0'
+            res[resnum++] = (big_num - small_num) + '0';
+        }
+
+        int start = resnum - 1;
+        while (start >= 0 && res[start] == '0') start--;
+        if (start < 0) printf("0");
+        else for (int i = start; i >= 0; i--) printf("%c", res[i]);
+    }
+
+    return 0;
+}
+
+// 排序函数：按书名从小到大排序（字典序，下划线参与）
+void sortbook(){
+    int i, j;
+    booksystem temp;
+    for(i=0;i<num-1;i++){
+        for(j=0;j<num-1-i;j++){
+            if(strcmp(book[j].name,book[j+1].name)>0){
+                temp=book[j];
+                book[j]=book[j+1];
+                book[j+1]=temp;
+            }
+        }
+    }
+    return;
+}
+
+
+//约瑟夫环问题
+struct Node {
+    int num;
+    struct Node *next;
+};
+
+struct Node* createCircle(int n) {
+    struct Node *head = malloc(sizeof(struct Node));
+    head->num = 1;
+    struct Node *prev = head;
+    for (int i = 2; i <= n; i++) {
+        struct Node *node = malloc(sizeof(struct Node));
+        node->num = i;
+        prev->next = node;
+        prev = node;
+    }
+    prev->next = head;
+    return head;
+}
+
+void josephus(int n, int start, int m) {
+    struct Node *head = createCircle(n);
+    struct Node *p = head;
+    
+    // 移动到起始位置
+    for (int i = 1; i < start; i++) {
+        p = p->next;
+    }
+    
+    while (p->next != p) {
+        // 走 m-1 步
+        for (int i = 1; i < m; i++) {
+            p = p->next;
+        }
+        struct Node *victim = p->next;
+        p->next = victim->next;
+        printf("淘汰: %d\n", victim->num);
+        free(victim);
+        p = p->next;
+    }
+    printf("胜利者: %d\n", p->num);
+    free(p);//一定要释放
+}
+
+int main() {
+    int n = 10, start = 3, m = 4;
+    josephus(n, start, m);
+    return 0;
+}
+
+//去掉fgets的换行符
+buf[strcspn(buf, "\n")] = '\0';
+
+//判断栈是否为空
+int isempty(){
+    return top==-1;
+}
+
+#include <stdio.h>
+#include <string.h>
+
+// 构造 next 数组（标准版，next[0] = -1）
+void buildNext(const char *pattern, int *next) {
+    int len = strlen(pattern);
+    next[0] = -1;
+    int i = 0, j = -1;
+    while (i < len - 1) {
+        if (j == -1 || pattern[i] == pattern[j]) {
+            i++;
+            j++;
+            next[i] = j;
+        } else {
+            j = next[j];
+        }
+    }
+}
+
+// KMP 搜索：返回 pattern 在 text 中第一次出现的位置（下标从 0 开始），找不到返回 -1
+int kmp_search(const char *text, const char *pattern) {
+    int n = strlen(text);
+    int m = strlen(pattern);
+    if (m == 0) return 0;
+    if (n < m) return -1;
+
+    int next[m];
+    buildNext(pattern, next);
+
+    int i = 0; // text 指针
+    int j = 0; // pattern 指针
+    while (i < n && j < m) {
+        if (j == -1 || text[i] == pattern[j]) {
+            i++;
+            j++;
+        } else {
+            j = next[j];
+        }
+    }
+    if (j == m)
+        return i - j; // 匹配成功，返回起始位置
+    else
+        return -1;
+}
+
+void insertnum(struct node *p,struct node *head){
+    struct node *pre=head;
+    struct node *cur=head->link;
+    while(1){
+      if(cur==NULL){
+        pre->link=p;
+        return;
+      }
+      else{
+        if(cur->data==p->data){
+           //something;
+            return;
+        }
+        if(cur->data>p->data){
+            pre->link=p;
+            p->link=cur;
+            return;
+        }
+        if(cur->data<p->data){
+            pre=cur;
+            cur=cur->link;
+        }
+      }
+    }
+  return;
+} 
+
+
+//BST创建与遍历
+#include <stdio.h>
+#include<stdlib.h>
+#include <string.h>
+#include <ctype.h>
+#define M 100
+typedef struct node{
+  int num;
+  struct node *lch;
+  struct node *rch;
+}bsttree;
+bsttree *root=NULL;
+void insertleaf(int n,bsttree **p){
+  if((*p)==NULL){
+    (*p)=malloc(sizeof(bsttree));
+   (*p)->num=n;
+   (*p)->lch=NULL;
+   (*p)->rch=NULL;
+   return;
+  }
+ if((*p)->num>n) insertleaf(n,&(*p)->lch);
+  else insertleaf(n,&(*p)->rch);
+}
+void printleaf(bsttree *p,int h){
+  if(p==NULL)return;
+    if(p->lch==NULL&&p->rch==NULL){
+      printf("%d %d\n",p->num,h);
+    }
+    printleaf(p->lch,h+1);
+    printleaf(p->rch,h+1);
+}
+int main(){
+     int n;
+     int tmpnum;
+     scanf("%d",&n);
+     for(int i=0;i<n;i++){
+      scanf("%d",&tmpnum);
+      insertleaf(tmpnum,&root);
+     }
+
+     printleaf(root,1);
+  return 0;
+} 
+//prim 算法
+#define MAXVER  512
+#define INFINITY   32767
+void Prim(int  weights[][MAXVER], int n, int src, int edges[ ])
+{ //weights为权重数组、n为顶点个数、src为最小树的第一个顶点
+    int minweight [MAXVER], min;    // i,edges[i]为最小生成树边
+    int i, j, k;
+    for(i=0; i<n; i++){  //初始化相关数组
+        minweight[i] = weights[src][i];  //将src顶点与之有边的权值存入数组
+        edges[i]  = src;  //初始化第一个顶点为src
+     }
+    minweight[src]  = 0;   //将第一个顶点src顶点加入生成树,0表示为相应下标的顶点已加入生成树
+    for(i=1; i< n; i++){
+        min = INFINITY;
+        for(j=0, k=0;  j<n; j++)
+            if(minweight[j] !=0 && minweight[j] < min) {  //在数组中找最小值，其下标为k
+                min = minweigth[j];  k = j;
+            }
+        minweight[k] = 0;  //找到最小生成树的一个新顶点
+        for(j=0;  j<n; j++)  // 依次检查新加入的顶点k到未加入的顶点之间的权值
+             if(minweight[j] != 0 && weights[k][j] < minweight[j] ) {  
+                  minweight[j] = weights[k][j]; //找到kj边权值比已加入顶点到j的值小则替换
+                  edges[j] = k;   //将边(j,k)信息存入边数组中
+             }
+    }
+} 
+Dijkstra( int  v0)
+{
+    int i, j, v, minweight;
+    char  s[VNUM] = { 0 }; //用于标记从v0到相应顶点是否找到最短路径，0未找到，1找到
+    for(i=0; i<VNUM; i++) { dist[i] = Weights[v0][i]; path[i] = v0; }  //初始化数组dist和path
+     dist [v0] = 0;  
+     s[v0] = 1;  
+     for(i=0; i< VNUM-1; i++) {  //循环VNUM-1次
+         minweight =   INFINITY;
+         for(j=0; j <  VNUM;  j++)   //找到未标记的最小权重值顶点v 
+             if( ! S[j] && ( dist[j] < minweight)  {
+                 v = j; 
+                 minweight = dist[v];
+             }
+         s[v] = 1;	//标记该顶点v为已找到最短路径
+         for(j =0; j < VNUM; j++) //找到未标记顶点且其权值大于“v的权值+(v,j)的权值”，则更新
+             if( ! s[j]  &&  (minweight + Weights[v][j] < dist[j] )) {
+                 dist[j] = minweight + Weights[v][j];
+                 path[j] = v;  //记录前驱顶点
+            }  } }
+// ===================== 通用三叉树 结构体 =====================
+typedef struct node{
+    int code;               // 节点编号（可泛化为任何数据）
+    struct node* ch[3];     // 三叉树固定三个子节点
+}Node;
+
+// ===================== 通用：创建节点（必存） =====================
+Node* createNode(int code){
+    Node *p = (Node*)malloc(sizeof(Node));
+    p->code = code;
+    // 核心：所有子指针初始化为NULL，根治野指针
+    for(int i=0;i<3;i++) p->ch[i] = NULL;
+    return p;
+}
+
+// ===================== 通用：递归查找节点（必存） =====================
+Node* findNode(Node* root, int code){
+   if(root == NULL) return NULL;
+   if(root->code == code) return root;
+   
+    Node* res = NULL;
+    for(int i=0;i<3;i++){
+        res = findNode(root->ch[i], code);
+        if(res) return res;
+    }
+    return NULL;
+}
+
+// ===================== 通用：层序遍历（必存） =====================
+#define M 1000
+Node* queue[M];
+int front, rear;
+
+void levelOrder(Node* root){
+    front = 0, rear = 0;
+    if(root != NULL){
+        queue[0] = root;
+        rear = 1;  
+    }
+    while(front < rear){
+        Node* p = queue[front++];
+        // =====================
+        // 这里写你要的处理逻辑（收集叶子/打印等）
+        // =====================
+        for(int i=0;i<3;i++){
+            if(p->ch[i]) queue[rear++] = p->ch[i];
+        }
+    }
+}
